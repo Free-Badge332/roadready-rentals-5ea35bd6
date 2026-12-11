@@ -487,7 +487,14 @@ export class ApiClient {
     promoCode?: string;
     kind?: string;
   }): Promise<any> {
-    return this.post<any>("/api/v1/bookings", data);
+    const { startsAt, endsAt, durationUnit, promoCode, ...core } = data;
+    return this.post<any>("/api/v1/bookings", {
+      ...core,
+      ...(startsAt ? { startsAt } : {}),
+      ...(endsAt ? { endsAt } : {}),
+      ...(durationUnit === "hour" ? { durationUnit } : {}),
+      ...(promoCode?.trim() ? { promoCode: promoCode.trim() } : {}),
+    });
   }
 
   async getRenterBookings(): Promise<any[]> {

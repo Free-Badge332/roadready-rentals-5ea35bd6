@@ -436,7 +436,11 @@ function RequestDialog({ l }: { l: L }) {
             <AntiFraudBanner context="rental_request" className="mb-2" />
 
             <div className="rounded-md border border-primary/20 bg-primary/5 p-3 text-xs text-muted-foreground leading-relaxed">
-              <span className="font-semibold text-foreground">Admin Protected Flow:</span> Your request is reviewed by FaydaRent administration before being forwarded to the owner. Contact info is kept confidential until payment is verified.
+              {instant ? (
+                <span className="font-semibold text-foreground">Instant booking — no manual approval needed. Payment confirms your rental.</span>
+              ) : (
+                <><span className="font-semibold text-foreground">Admin Protected Flow:</span> Your request is reviewed by FaydaRent administration before being forwarded to the owner. Contact info is kept confidential until payment is verified.</>
+              )}
             </div>
 
             <label className="block text-sm font-medium">Your full legal name<input name="name" required placeholder="Full name" className={field} /></label>
@@ -508,7 +512,9 @@ function RequestDialog({ l }: { l: L }) {
                   <span className="text-accent">{formatETB(finalTotal)}</span>
                 </div>
                 <p className="text-[11px] text-muted-foreground italic mt-2">
-                  You will be redirected to secure payment after Admin approval. No hidden fees.
+                  {instant
+                    ? "Instant booking — no manual approval needed. Payment confirms your rental."
+                    : "You will be redirected to secure payment after Admin approval. No hidden fees."}
                 </p>
               </div>
             )}

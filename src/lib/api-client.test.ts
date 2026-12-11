@@ -192,6 +192,36 @@ describe("ApiClient", () => {
     );
   });
 
+  it("omits empty optional booking fields rejected by the hosted backend", async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 201,
+      json: vi.fn().mockResolvedValue({ id: "booking-1", status: "accepted_awaiting_payment" }),
+    });
+    vi.stubGlobal("fetch", mockFetch);
+
+    const client = new ApiClient("http://localhost:3000");
+    const result = await client.createBooking({
+      listingId: "listing-1",
+      startDate: "2028-02-01",
+      endDate: "2028-02-05",
+      startsAt: null,
+      endsAt: null,
+      durationUnit: "day",
+      promoCode: "",
+      kind: "rental",
+    });
+
+    expect(result.status).toBe("accepted_awaiting_payment");
+    const init = mockFetch.mock.calls[0]?.[1] as RequestInit;
+    expect(JSON.parse(String(init.body))).toEqual({
+      listingId: "listing-1",
+      startDate: "2028-02-01",
+      endDate: "2028-02-05",
+      kind: "rental",
+    });
+  });
+
   it("keeps instant booking on the hosted backend when the setting persists", async () => {
     const mockFetch = vi.fn()
       .mockResolvedValueOnce({ ok: true, status: 200, json: vi.fn().mockResolvedValue({ id: "listing-1", instant_booking: true }) })

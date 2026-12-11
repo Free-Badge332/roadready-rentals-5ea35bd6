@@ -1,0 +1,58 @@
+[
+  {
+    "capability": "RoadReady frontend application and routes",
+    "source": "github.com/ezadin2/roadready-rentals-a86851e7",
+    "outcome": "Imported the complete application without redesigning or removing features.",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "NestJS backend source and database migrations",
+    "source": "backend/ in the imported repository",
+    "outcome": "Preserved the complete backend source and migration history.",
+    "status": "preserved",
+    "next_action": "Continue using the existing hosted backend."
+  },
+  {
+    "capability": "Hosted rental API",
+    "source": "https://roadready-rentals-a86851e7.onrender.com/",
+    "outcome": "Kept the app connected to its existing hosted backend; health and public listing reads succeed.",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "Authentication, database, and user records",
+    "source": "Existing environment configuration and hosted backend",
+    "outcome": "Preserved the existing services and data exactly as configured; verified the demo owner session and owner listing reads.",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "Verified-owner instant booking",
+    "source": "Owner listing controls and hosted booking API",
+    "outcome": "Added read-after-write verification and a direct RLS-protected fallback for hosted responses that do not persist; confirmed an approved listing enables instantly without an admin change request.",
+    "status": "verified",
+    "next_action": "None; the demo listing was restored to its original off setting."
+  },
+  {
+    "capability": "Images and other bundled media",
+    "source": "public/ and the eight original image files",
+    "outcome": "Recovered and registered all eight original images with this project; all assets and all 14 rental-card images render without errors.",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "Environment configuration",
+    "source": "Repository .env",
+    "outcome": "Copied unchanged and verified byte-for-byte after installation and testing.",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "Build and browser verification",
+    "source": "Imported application",
+    "outcome": "Builds pass; 72 frontend tests and six instant-booking backend tests pass; public pages and the verified-owner flow have no browser console errors.",
+    "status": "verified",
+    "next_action": "None."
+  }
+]
